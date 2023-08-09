@@ -36,6 +36,15 @@ show_debug_message($"London to Paris distance is {result.distance}km long, and l
 This would result in:
 `London to Paris distance is 1885km long, and leads by [ "London","Paris","Rome" ]`
 
+### `search.result()`
+
+`search.result()` returns a struct:
+- `finished`: whether finished `true/false` serach
+- `found`: whether any path was found (usually not found if searching from same node to same node; `false` until `finished == false`)
+- `time_taken`: number of miliseconds (1/1000) that search taken (up to now) (not to mistake with microseconds returned by `get_timer()`)
+- `path`: `Array` which have ordered list of vertexes from start to end point (only when found & finished)
+- `distance`: distance between start and end point (for xy graph it's always number of pixels, but for normal graph this is kinda abstract and depends on you what this number represents - might be pixels, or like in first example - kilometres); `0` until `finished = false`.
+
 ### Limit passes
 To limit how many vertexes are visited in a search pass, you can use 4th optional parameter when creating `sd_graph_search` - by default it's `infinity`. Remember, that while it limits how many vertexes we compute in one pass, it will still get distances to all nodes connected to this vertex, so for example, if limit is 1 pass, but vertex have 5 connected vertexes to it, we're computing distances to 5 nodes.
 
@@ -48,7 +57,7 @@ An example of search:
 
 ```gml
 // somewhere, create new search
-search = new sd_graph_search(my_graph, "London", "Paris", 1);
+search = new sd_graph_search(my_graph, "London", "Paris", 2); // 2 - means 2 nodes per .pass()
 
 // step
 if (!search.finished) {
@@ -56,6 +65,19 @@ if (!search.finished) {
 
     if (search.finished) {
         show_debug_message(search.result());
+    }
+}
+```
+
+### Limit passes to stop when certain time exceeded
+```gml
+if (!search.finished) {
+    var time = get_timer(); // returns time since game started in microseconds
+    var limit = time + ((1/60) * 0.25 * 1_000_000_000); // (1/60)*0.25-> 25% of one frame when 60 FPS, 1_000_000 - microsecond
+
+    while(search.finished == false) {
+         search.pass();
+         if (get_timer() > limit) break; // takes too long!
     }
 }
 ```
@@ -79,10 +101,3 @@ show_debug_message($"A to C distance is {result.distance}px, and leads trough {r
 
 And result will be:
 ```A to C distance is 10px, and leads trough [ "A","C" ]```
-
-`serach.result()` returns a struct:
-- finished: whether finished `true/false` serach
-- found: whether any path was found (usually not found if searching from same node to same node)
-- time_taken: number of miliseconds (1/1000) that search taken (in all passes)
-- path: `Array` which have ordered list of vertexes from start to end point
-- distance: distance between start and end point (for xy graph it's always number of pixels, but for normal graph this is kinda abstract and depends on you what this number represents - might be pixels, or like in first example - kilometers).
