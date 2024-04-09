@@ -69,7 +69,7 @@ if (!search.finished) {
 }
 ```
 
-### Limit passes to stop when certain time exceeded
+### Limit passes to stop when certain (frame) time is exceeded
 ```gml
 if (!search.finished) {
     var time = get_timer(); // returns time since game started in microseconds
