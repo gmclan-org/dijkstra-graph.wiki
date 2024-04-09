@@ -45,7 +45,7 @@ This would result in:
 - `path`: `Array` which have ordered list of vertexes from start to end point (only when found & finished)
 - `distance`: distance between start and end point (for xy graph it's always number of pixels, but for normal graph this is kinda abstract and depends on you what this number represents - might be pixels, or like in first example - kilometres); `0` until `finished = false`.
 
-### Limit passes
+## Limit passes
 To limit how many vertexes are visited in a search pass, you can use 4th optional parameter when creating `sd_graph_search` - by default it's `infinity`. Remember, that while it limits how many vertexes we compute in one pass, it will still get distances to all nodes connected to this vertex, so for example, if limit is 1 pass, but vertex have 5 connected vertexes to it, we're computing distances to 5 nodes.
 
 You can find out if search finished in 3 ways:
