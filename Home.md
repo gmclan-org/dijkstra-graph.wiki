@@ -8,7 +8,7 @@ It uses Dijkstra algorithm to find shortest path.
 
 ### Changelog:
 
-v1.1 - added support for batching search (so can happen for longer than one frame), and added xy graph/vertexes, removed usage of ds_xxx to avoid memory leaks and need of vertex deletion
+> v1.1 - added support for batching search (so can happen for longer than one frame), and added xy graph/vertexes, removed usage of ds_xxx to avoid memory leaks and need of vertex deletion
 
 ## How it works?
 
